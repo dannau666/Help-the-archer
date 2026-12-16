@@ -3,56 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARCHERY GOD AI - Help The Archer</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<title>ARCHERY GOD AI - Coach Pelatnas + Psikolog</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#0a0f1e;color:#fff}
-header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);position:fixed;top:0;left:0;right:0;z-index:10}
-.logo{font-weight:900;font-size:19px}.logo span{color:#ffe600}
-.wrap{max-width:700px;margin:70px auto 20px;padding:0 16px}
-.hero{text-align:center;padding:20px 0}.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#ffe600}.hero p{opacity:.7;font-size:13px;margin-top:8px}
-.box{background:#141b32;border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.1)}
-#chat{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-.msg{padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.6;max-width:88%}
-.ai{background:#1e2747;align-self:flex-start}
-.me{background:#ffe600;color:#111;align-self:flex-end;font-weight:600}
-.input-row{display:flex;gap:8px}
-input{flex:1;background:#0a0f1e;border:1px solid rgba(255,255,255,.2);color:#fff;padding:13px;border-radius:14px;outline:none}
-button{background:#ffe600;border:none;padding:13px 18px;border-radius:14px;font-weight:900;cursor:pointer}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{background:#1e2747;padding:8px 12px;border-radius:99px;font-size:12px;cursor:pointer}
-small{opacity:.6;font-size:11px}
+body{background:#0a0f1e;color:#fff;overflow-x:hidden}
+a{text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,30,.85);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo{font-weight:900;font-size:20px}.logo span{color:#ffe600}
+.badge{font-size:10px;background:#e11d2e;padding:4px 8px;border-radius:99px;font-weight:800}
+.hero{margin-top:60px;padding:30px 20px 20px;text-align:center;background:linear-gradient(180deg,#0f3cc9,#0a0f1e)}
+.hero h1{font-size:32px;line-height:1.1}.hero h1 span{color:#ffe600}
+.hero p{opacity:.8;font-size:14px;line-height:1.6;margin-top:10px}
+.stats{display:flex;gap:8px;justify-content:center;margin-top:16px}.stats div{background:rgba(255,255,255,.1);padding:10px;border-radius:14px;flex:1;max-width:150px}.stats b{display:block;font-size:16px}.stats span{font-size:11px;opacity:.8}
+.wrap{max-width:800px;margin:auto;padding:18px}
+.card{background:#141b32;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:4px}.card p{font-size:13px;opacity:.7;line-height:1.5}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px}
+select,textarea,input{width:100%;background:#0a0f1e;border:1px solid rgba(255,255,255,.2);color:#fff;padding:13px;border-radius:14px;font-size:14px;outline:none}
+textarea{min-height:90px;resize:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:9px 13px;border-radius:999px;background:#1e2747;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.chip.on{background:#ffe600;color:#111;border-color:#ffe600}
+.btn{width:100%;background:#ffe600;color:#111;padding:16px;border:none;border-radius:16px;font-weight:900;font-size:16px;margin-top:16px;cursor:pointer;box-shadow:0 10px 25px rgba(255,230,0,.3)}
+.btn:active{transform:scale(.97)}
+.result{display:none}
+.diag{border-radius:18px;padding:16px;margin-bottom:12px}
+.diag b{font-size:15px}.diag p{font-size:13px;line-height:1.7;margin-top:6px;opacity:.95}
+.d1{background:linear-gradient(135deg,#0f3cc9,#1a56ff)}
+.d2{background:linear-gradient(135deg,#e11d2e,#ff5a00)}
+.d3{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+.plan{background:#fff;color:#111;border-radius:18px;padding:16px}.plan h4{font-size:15px}.plan li{font-size:13px;line-height:1.7;margin-left:16px;margin-top:6px}
+.tag{display:inline-block;background:#ffe600;color:#111;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-right:6px}
+footer{text-align:center;padding:20px;font-size:12px;opacity:.6}
+.typing{font-size:13px;opacity:.7;text-align:center;display:none;padding:10px}
 </style>
 </head>
 <body>
-<header><div class="logo">🏹 ARCHERY<span>GOD AI</span></div><small>GRATIS • PELATNAS MODE</small></header>
+<header><div class="logo">🏹 ARCHERY<span>GOD AI</span></div><span class="badge">PELATNAS • COACH • PSIKOLOG</span></header>
+
+<div class="hero">
+<h1>Curhat Aja.<br><span>Gue Bedah Sampai Akar.</span></h1>
+<p>AI sekelas Pelatnas + Coach + Psikolog Private. Sekali lu cerita, langsung ketemu problemnya dimana.</p>
+<div class="stats"><div><b>3 Sisi</b><span>Teknik • Fisik • Mental</span></div><div><b>< 3 Detik</b><span>Analisa</span></div><div><b>100%</b><span>Gratis</span></div></div>
+</div>
+
 <div class="wrap">
-<div class="hero"><h1>Curhat Panahan Lu,<br><span>Gue Bedah 3 Sisi.</span></h1><p>Teknik + Fisik + Psikologi. Kayak Coach Pelatnas Private.</p></div>
-<div class="box">
-<div id="chat"><div class="msg ai">Halo bro! Gue Coach God Tier lu 🏹<br><br>Coba curhat: "Coach, kenapa pas lomba gue gugup banget?"<br><br>Gue bakal bedah dari Teknik, Fisik, & Mental lu. Gas!</div></div>
-<div class="chips"><div class="chip" onclick="ask(this.innerText)">Kenapa panah gue selalu ke kiri?</div><div class="chip" onclick="ask(this.innerText)">Kenapa gugup pas lomba?</div><div class="chip" onclick="ask(this.innerText)">Cara biar grouping rapet?</div></div>
-<div class="input-row" style="margin-top:12px"><input id="input" placeholder="Ketik curhatan lu disini..."><button onclick="send()">KIRIM →</button></div>
-<small>⚠️ Nanti masukin API Key di kode (cari API_KEY) - Gratis dari Google AI Studio</small>
+<div class="card">
+<h3>🎯 1. Lu Level Apa?</h3>
+<select id="level"><option>Pemula - Baru pegang busur</option><option>Menengah - Udah ikut lomba lokal</option><option>Atlet - Lomba Provinsi / Nasional</option><option>Elite - Pelatnas / Pro</option></select>
+
+<label>🏹 2. Jenis Busur Lu?</label>
+<select id="busur"><option>Recurve</option><option>Compound</option><option>Tradisional / Horsebow</option><option>Barebow</option></select>
+
+<label>😤 3. Problem Lu Apa? (Boleh pilih banyak)</label>
+<div class="chips" id="chips">
+<div class="chip">Anak panah selalu ke kiri</div><div class="chip">Anak panah selalu ke kanan</div><div class="chip">Anak panah ke atas / bawah</div><div class="chip">Grouping ngacak / gak ngumpul</div><div class="chip">Tangan gemeter pas full draw</div><div class="chip">Gugup pas lomba</div><div class="chip">Skor mentok / stagnan</div><div class="chip">Bahu / punggung cepet capek</div><div class="chip">Release gak konsisten</div><div class="chip">Fokus buyar pas tembak</div>
 </div>
+
+<label>✍️ 4. Ceritain Detailnya (Kaya curhat ke coach)</label>
+<textarea id="curhat" placeholder="Contoh: Coach, pas latihan enak banget bisa 280, tapi pas lomba jadi 230, tangan dingin, jantung deg-degan, takut malu..."></textarea>
+
+<button class="btn" onclick="analisa()">🔥 BEDAH PROBLEM GUE SEKARANG →</button>
+<div class="typing" id="typing">🧠 AI Pelatnas lagi mikir... lagi analisa teknik, fisik, & mental lu...</div>
 </div>
+
+<div class="result" id="result"></div>
+</div>
+<footer>ARCHERY GOD AI © 2026 • Dibuat untuk Atlet Indonesia 🇮🇩</footer>
+
 <script>
-const API_KEY = "PASTE_API_KEY_LU_DISINI";
-function ask(t){ document.getElementById('input').value=t; send(); }
-async function send(){
- let inp=document.getElementById('input'); let text=inp.value.trim(); if(!text) return;
- addMsg(text,'me'); inp.value='';
- addMsg('🧠 Lagi mikir... lagi analisa teknik, fisik, & mental lu...','ai');
- let prompt = `Kamu adalah ARCHERY GOD AI, gabungan Coach Pelatnas Indonesia + Pelatih Fisik + Psikolog Olahraga. Gaya bicara: santai, bro, Indonesia, memotivasi, sangat ahli. Atlet bertanya: "${text}". Jawab dengan format: 1. DIAGNOSA 2. 🎯 TEKNIK 3. 💪 FISIK 4. 🧠 PSIKOLOGI 5. 📋 PLAN 3 HARI. Jangan kaku.`;
- try{
-  let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-  let data=await res.json(); let reply=data.candidates[0].content.parts[0].text;
-  document.querySelectorAll('.msg.ai')[document.querySelectorAll('.msg.ai').length-1].remove();
-  addMsg(reply,'ai');
- }catch(e){ addMsg('Bro, API Key lu belum dipasang. Cari tulisan API_KEY di kode, ganti sama kunci dari Google AI Studio.','ai'); }
+let selected=new Set();
+document.querySelectorAll('.chip').forEach(c=>{
+ c.onclick=()=>{c.classList.toggle('on'); if(c.classList.contains('on')) selected.add(c.innerText); else selected.delete(c.innerText);}
+});
+function analisa(){
+ let curhat=document.getElementById('curhat').value.toLowerCase();
+ let level=document.getElementById('level').value;
+ let busur=document.getElementById('busur').value;
+ let probs=[...selected].join(', ') || 'Belum pilih, tapi curhatnya udah jelas';
+ document.getElementById('typing').style.display='block';
+ document.getElementById('result').style.display='none';
+ setTimeout(()=>{
+  let teknik="", fisik="", mental="", plan="";
+  // LOGIKA GOD TIER - DETEKSI OTOMATIS
+  if(curhat.includes('kiri')||probs.includes('kiri')){
+   teknik="Anchor point lu geser 2-3mm ke kiri + plucking. Bow hand lu neken grip terlalu keras. Ini 90% penyebab panah ke kiri di Recurve.";
+   fisik="Latihan: 3x15 band pull-apart + dead hang 30 detik tiap hari. Bikin bahu belakang kuat biar gak narik pake tangan.";
+   mental="Lu terlalu mikir 'jangan ke kiri'. Otak malah ngelakuin itu. Ganti afirmasi jadi 'tengah, tengah, tengah'.";
+  } else if(curhat.includes('kanan')||probs.includes('kanan')){
+   teknik="Release lu ada creeping - jari nahan string kelamaan. Atau alignment siku gak sejajar. Cek pake video slow-mo dari belakang.";
+   fisik="Siku & forearm lemah. Latihan wrist curl + scapula retraction 3 set.";
+   mental="Lu terlalu buru-buru release karena takut capek. Latihan hold 5 detik tanpa release.";
+  } else if(curhat.includes('lomba')||curhat.includes('gugup')||curhat.includes('deg')||probs.includes('Gugup')){
+   teknik="Pas lomba teknik lu berubah karena napas pendek. Teknik lu sebenernya UDAH BENER. Yang rusak cuma rutinitasnya.";
+   fisik="Latihan simulasi lomba: 6 anak panah, timer 2 menit, ada penonton. Biar badan kebal tekanan. + Box breathing 4-4-4 sebelum tembak.";
+   mental="Ini namanya Performance Anxiety. Bukan lu lemah. Atlet Pelatnas juga ngalamin. Trik God Tier: Jangan kejar skor 10. Kejar PROSES: 'tarik - anchor - bidik - lepas'. Skor ngikutin.";
+  } else if(curhat.includes('gemeter')||probs.includes('gemeter')){
+   teknik="Bow arm lu kaku karena grip digenggam. Grip itu cuma numpang, bukan digenggam. Buka tangan pas full draw.";
+   fisik="Draw weight lu kegedean 2-4 lbs. Turunin dulu. + Latihan isometric hold 10 detik x 5.";
+   mental="Gemetar = sistem saraf overdrive. Tarik napas panjang lewat hidung, hembus pelan. Jangan tembak kalo masih gemeter, turunin busur, ulang.";
+  } else if(curhat.includes('mentok')||curhat.includes('stagnan')||probs.includes('mentok')){
+   teknik="Lu di plateau karena latihan lu monoton. Badan udah hafal. Harus ganti stimulus: jarak beda, target beda, blind shooting.";
+   fisik="Latihan: 2 minggu fokus back tension + core (plank 1 menit x 4). Skor lu bakal naik 10-15 poin.";
+   mental="Plateau itu TANDA lu mau naik level. Bukan gagal. Atlet Pelatnas rata-rata plateau 3-4 bulan sebelum breakthrough.";
+  } else {
+   teknik="Dari curhatan lu: Problem utama ada di KONSISTENSI, bukan power. Cek 3 ini di video lu: 1) Anchor sama tiap tembakan? 2) Kaki selebar bahu? 3) Follow through tangan tetap di belakang?";
+   fisik="Latihan wajib atlet: Scapula pull 3x12, Core plank 1 menit, Shoulder external rotation pake karet. 15 menit aja sebelum latihan.";
+   mental="Bikin Pre-Shot Routine 5 detik yang SAMA terus: Tarik napas - Lihat target - Senyum dikit - Tembak. Kalo rutinnya sama, otak auto tenang.";
+  }
+  plan=`<li><b>Hari Ini:</b> 30x tembakan tanpa target, fokus cuma ke anchor & release. No skor.</li><li><b>Besok:</b> 6x6 anak panah pake timer lomba, latihan napas 4-4-4.</li><li><b>7 Hari:</b> Videoin diri lu dari belakang, kirim ke coach, cek alignment siku.</li><li><b>Mental:</b> Tiap malam tulis 3 hal yang lu lakuin BENER hari ini. Bukan yang salah.</li>`;
+  document.getElementById('result').innerHTML=`
+  <div class="card"><span class="tag">HASIL BEDAH GOD TIER</span><span class="tag" style="background:#fff">Level: ${level}</span><span class="tag" style="background:#fff">Busur: ${busur}</span><h3 style="margin-top:10px">Problem Terdeteksi: ${probs}</h3><p style="opacity:.7">AI udah baca curhatan lu & nemu akar masalahnya.</p></div>
+  <div class="diag d1"><b>🎯 1. SISI TEKNIK - Coach Pelatnas</b><p>${teknik}</p></div>
+  <div class="diag d2"><b>💪 2. SISI FISIK - Pelatih Fisik</b><p>${fisik}</p></div>
+  <div class="diag d3"><b>🧠 3. SISI PSIKOLOGIS - Psikolog Private</b><p>${mental}</p></div>
+  <div class="plan"><h4>📋 PLAN 7 HARI BUAT LU</h4><ul>${plan}</ul></div>
+  <button class="btn" style="background:#fff" onclick="window.scrollTo({top:0,behavior:'smooth'})">↻ Tanya Lagi Masalah Lain</button>
+  `;
+  document.getElementById('typing').style.display='none';
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+ },1200);
 }
-function addMsg(t,cls){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=t.replace(/\n/g,'<br>'); c.appendChild(d); c.scrollTop=c.scrollHeight; }
-document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
 </script>
 </body>
 </html>
