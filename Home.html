@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCHERY GOD AI - Help The Archer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#0a0f1e;color:#fff}
+header{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.05);position:fixed;top:0;left:0;right:0;z-index:10}
+.logo{font-weight:900;font-size:19px}.logo span{color:#ffe600}
+.wrap{max-width:700px;margin:70px auto 20px;padding:0 16px}
+.hero{text-align:center;padding:20px 0}.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#ffe600}.hero p{opacity:.7;font-size:13px;margin-top:8px}
+.box{background:#141b32;border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.1)}
+#chat{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.6;max-width:88%}
+.ai{background:#1e2747;align-self:flex-start}
+.me{background:#ffe600;color:#111;align-self:flex-end;font-weight:600}
+.input-row{display:flex;gap:8px}
+input{flex:1;background:#0a0f1e;border:1px solid rgba(255,255,255,.2);color:#fff;padding:13px;border-radius:14px;outline:none}
+button{background:#ffe600;border:none;padding:13px 18px;border-radius:14px;font-weight:900;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:#1e2747;padding:8px 12px;border-radius:99px;font-size:12px;cursor:pointer}
+small{opacity:.6;font-size:11px}
+</style>
+</head>
+<body>
+<header><div class="logo">🏹 ARCHERY<span>GOD AI</span></div><small>GRATIS • PELATNAS MODE</small></header>
+<div class="wrap">
+<div class="hero"><h1>Curhat Panahan Lu,<br><span>Gue Bedah 3 Sisi.</span></h1><p>Teknik + Fisik + Psikologi. Kayak Coach Pelatnas Private.</p></div>
+<div class="box">
+<div id="chat"><div class="msg ai">Halo bro! Gue Coach God Tier lu 🏹<br><br>Coba curhat: "Coach, kenapa pas lomba gue gugup banget?"<br><br>Gue bakal bedah dari Teknik, Fisik, & Mental lu. Gas!</div></div>
+<div class="chips"><div class="chip" onclick="ask(this.innerText)">Kenapa panah gue selalu ke kiri?</div><div class="chip" onclick="ask(this.innerText)">Kenapa gugup pas lomba?</div><div class="chip" onclick="ask(this.innerText)">Cara biar grouping rapet?</div></div>
+<div class="input-row" style="margin-top:12px"><input id="input" placeholder="Ketik curhatan lu disini..."><button onclick="send()">KIRIM →</button></div>
+<small>⚠️ Nanti masukin API Key di kode (cari API_KEY) - Gratis dari Google AI Studio</small>
+</div>
+</div>
+<script>
+const API_KEY = "PASTE_API_KEY_LU_DISINI";
+function ask(t){ document.getElementById('input').value=t; send(); }
+async function send(){
+ let inp=document.getElementById('input'); let text=inp.value.trim(); if(!text) return;
+ addMsg(text,'me'); inp.value='';
+ addMsg('🧠 Lagi mikir... lagi analisa teknik, fisik, & mental lu...','ai');
+ let prompt = `Kamu adalah ARCHERY GOD AI, gabungan Coach Pelatnas Indonesia + Pelatih Fisik + Psikolog Olahraga. Gaya bicara: santai, bro, Indonesia, memotivasi, sangat ahli. Atlet bertanya: "${text}". Jawab dengan format: 1. DIAGNOSA 2. 🎯 TEKNIK 3. 💪 FISIK 4. 🧠 PSIKOLOGI 5. 📋 PLAN 3 HARI. Jangan kaku.`;
+ try{
+  let res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  let data=await res.json(); let reply=data.candidates[0].content.parts[0].text;
+  document.querySelectorAll('.msg.ai')[document.querySelectorAll('.msg.ai').length-1].remove();
+  addMsg(reply,'ai');
+ }catch(e){ addMsg('Bro, API Key lu belum dipasang. Cari tulisan API_KEY di kode, ganti sama kunci dari Google AI Studio.','ai'); }
+}
+function addMsg(t,cls){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className='msg '+cls; d.innerHTML=t.replace(/\n/g,'<br>'); c.appendChild(d); c.scrollTop=c.scrollHeight; }
+document.getElementById('input').addEventListener('keydown',e=>{if(e.key==='Enter') send()});
+</script>
+</body>
+</html>
